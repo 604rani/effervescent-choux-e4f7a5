@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead the Team: A Strengths-Based Choose-Your-Path</title>
+<style>
+  :root{
+    --bg:#F4FAF8; --surface:#FFFFFF; --teal:#2BAE9E; --deep:#15756B;
+    --coral:#F58A6B; --sun:#F6B83F; --ink:#2C3A38; --mute:#6C7B78;
+    --good:#2BAE9E; --warn:#E89A2E; --bad:#E97A66;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito','Segoe UI',system-ui,Arial,sans-serif;background:var(--bg);
+    color:var(--ink);line-height:1.55;padding:24px;display:flex;justify-content:center}
+  .wrap{max-width:760px;width:100%}
+  .card{background:var(--surface);border-radius:20px;padding:30px 32px;
+    box-shadow:0 10px 34px rgba(21,117,107,.13)}
+  .kicker{font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--teal);
+    text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:32px;margin-bottom:6px;line-height:1.15;color:var(--deep);font-weight:800}
+  h2{font-size:23px;margin:4px 0 16px;color:var(--deep);font-weight:800}
+  p{margin-bottom:14px;color:var(--ink)}
+  .sub{color:var(--mute);font-size:15px}
+  .scene{background:#EAF5F1;color:#1E5A53;border-radius:14px;padding:18px 20px;
+    margin-bottom:20px;font-size:16px}
+  .scene b{color:var(--coral)}
+  .progress{display:flex;gap:5px;margin-bottom:20px}
+  .pip{flex:1;height:7px;border-radius:4px;background:#DCEDE8}
+  .pip.on{background:var(--teal)}
+  .opt{display:block;width:100%;text-align:left;background:#fff;
+    border:2px solid #DCEAE6;border-radius:14px;padding:15px 18px;margin-bottom:11px;
+    font-size:16px;cursor:pointer;transition:.15s;color:var(--ink)}
+  .opt:hover{border-color:var(--teal);background:#ECF7F3;transform:translateY(-1px)}
+  .opt b{color:var(--deep)}
+  .btn{display:inline-block;background:var(--teal);color:#fff;border:none;
+    border-radius:13px;padding:13px 28px;font-size:16px;font-weight:800;cursor:pointer;margin-top:6px}
+  .btn:hover{background:var(--deep)}
+  .feedback{border-radius:14px;padding:18px 20px;margin-bottom:18px;font-size:15.5px}
+  .feedback.good{background:#E5F6F0;border:2px solid var(--good)}
+  .feedback.warn{background:#FDF2DC;border:2px solid var(--warn)}
+  .feedback.bad{background:#FBE8E3;border:2px solid var(--bad)}
+  .feedback .tag{font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1px;
+    display:block;margin-bottom:6px}
+  .feedback.good .tag{color:var(--good)} .feedback.warn .tag{color:#C07C1C}
+  .feedback.bad .tag{color:var(--bad)}
+  .cite{font-style:italic;color:var(--mute);font-size:13.5px;margin-top:8px}
+  .ending{text-align:center}
+  .badge{font-size:34px;font-weight:800;margin:6px 0 2px}
+  .meter{font-size:50px;letter-spacing:3px;margin:8px 0}
+  .pathrow{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:14px 0}
+  .dot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-weight:800;color:#fff;font-size:12px}
+  .foot{text-align:center;color:var(--mute);font-size:13px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card" id="app"></div>
+<div class="foot">Lead the Team &middot; Strengths-Based Nursing &amp; Healthcare Leadership &middot; play solo or as a group</div>
+</div>
+<script>
+const app = document.getElementById('app');
+let answers = [];
+const TOTAL = 10;
+
+const decisions = [
+ {kicker:"1 of 10 &middot; Day one",
+  scene:"Two former teams meet on a video call for the first time. Cameras are half on and no one is sure who does what. You are <b>Jordan</b>, the new nurse leader.",
+  q:"How do you open the meeting?",
+  options:[
+   {label:"<b>Invite each person</b> to name one strength they bring and one thing they want from the team.",score:2,tag:"Strengths-based",cls:"good",
+    fb:"From minute one you signal that this team is built on what people bring, not what they lack. Naming strengths and hopes starts the conditions for agency.",
+    cite:"SBNH-L: uniqueness and collaborative partnership (Gottlieb et al., 2021)."},
+   {label:"<b>Walk through the policy binder</b> so everyone knows the rules.",score:1,tag:"Partial",cls:"warn",
+    fb:"Clear, but it sets a compliance tone before any relationship exists. Rules can wait until people feel like a team.",
+    cite:"Gottlieb et al. (2021): the leader sets the climate."},
+   {label:"<b>Warn them</b> that you will be watching performance closely while the units settle.",score:0,tag:"Power-over",cls:"bad",
+    fb:"Opening on surveillance breeds caution, not contribution. People protect themselves instead of speaking up.",
+    cite:"O'Donovan &amp; McAuliffe (2020): fear suppresses voice."}
+  ]},
+ {kicker:"2 of 10 &middot; Who does what",
+  scene:"A week in, tasks keep getting dropped because people do not know each other's scope. The new <b>nurse practitioner's role</b> is especially unclear.",
+  q:"What do you do?",
+  options:[
+   {label:"<b>Run a team-mapping exercise</b> where each member walks through their role, scope, and what they need from others.",score:2,tag:"Strengths-based",cls:"good",
+    fb:"Perspective taking is the social glue of a new team. Mapping roles together builds awareness and the first layer of trust.",
+    cite:"MacPhee et al. (2020): perspective taking and role clarity."},
+   {label:"<b>Post a roles document</b> in the shared drive for reference.",score:1,tag:"Partial",cls:"warn",
+    fb:"A useful reference, but reading a file is not the same as understanding each other. Trust forms through interaction.",
+    cite:"MacPhee et al. (2020)."},
+   {label:"<b>Assign everyone their tasks</b> yourself and move on.",score:0,tag:"Power-over",cls:"bad",
+    fb:"Top-down assignment skips the mutual understanding that lets a team coordinate when things get messy.",
+    cite:"MacPhee et al. (2020): teamwork, not just taskwork."}
+  ]},
+ {kicker:"3 of 10 &middot; The silenced nurse",
+  scene:"In rounds, an <b>experienced RN flags early signs a patient is deteriorating</b>. A physician talks over her and moves on. She goes quiet.",
+  q:"What is your first move?",
+  options:[
+   {label:"<b>Pause and invite her read now</b>, before the team moves on.",score:2,tag:"Strengths-based",cls:"good",
+    fb:"You create the conditions for voice in the moment. Psychological safety lets lower-status staff speak up, and that voice is a patient-safety asset.",
+    cite:"O'Donovan &amp; McAuliffe (2020); SBNH-L collaborative partnership."},
+   {label:"<b>Raise it privately</b> with the physician after rounds.",score:1,tag:"Partial",cls:"warn",
+    fb:"Not wrong, but it misses the live moment, and the team just learned that speaking up gets you talked over.",
+    cite:"Okpala (2021): tone of communication drives power imbalance."},
+   {label:"<b>Tell the RN afterward</b> to be more assertive next time.",score:0,tag:"Power-over",cls:"bad",
+    fb:"This puts the burden on the lower-status person and leaves the hierarchy intact. The gradient is the problem to fix.",
+    cite:"Okpala (2021): medical hierarchy is a leading cause of imbalance."}
+  ]},
+ {kicker:"4 of 10 &middot; Us and them",
+  scene:"Two camps are forming: the <b>old team and the newcomers</b>. Comments in the chat are getting sharp.",
+  q:"How do you handle the divide?",
+  options:[
+   {label:"<b>Name the tension openly</b> and facilitate a structured talk where each side shares its perspective.",score:2,tag:"Strengths-based",cls:"good",
+    fb:"Carefulness and perspective taking narrow the us-and-them gap. Naming it with care lets the team close the divide instead of widening it.",
+    cite:"MacPhee et al. (2020): carefulness; Okpala (2021)."},
+   {label:"<b>Rearrange assignments</b> so the two groups work apart for now.",score:1,tag:"Partial",cls:"warn",
+    fb:"Less friction short term, but separation prevents the perspective taking that actually closes the gap.",
+    cite:"MacPhee et al. (2020)."},
+   {label:"<b>Tell everyone</b> to be professional and drop it.",score:0,tag:"Power-over",cls:"bad",
+    fb:"Suppressing conflict does not resolve it. The gap goes underground and resurfaces under pressure.",
+    cite:"Okpala (2021): unaddressed power dynamics derail teams."}
+  ]},
+ {kicker:"5 of 10 &middot; Building trust",
+  scene:"The conflict cooled, but <b>trust is still shaky</b> and people stay in their lanes.",
+  q:"How do you turn a group of providers into a team?",
+  options:[
+   {label:"<b>Daily huddles plus involving staff in decisions</b> about how the unit runs.",score:2,tag:"Strengths-based",cls:"good",
+    fb:"This is leader empowering behaviour. It raises collaboration, which lowers adverse events and turnover, and empowerment lowers burnout.",
+    cite:"Cziraki et al. (2020): collaboration, adverse events b=-0.23, turnover b=-0.36."},
+   {label:"<b>Roll out more checklists</b> to standardise the work.",score:1,tag:"Partial",cls:"warn",
+    fb:"Structure helps coordination, but rules alone do not build the affective trust that makes a team.",
+    cite:"MacPhee et al. (2020): trust forms through perspective taking over time."},
+   {label:"<b>Keep it efficient</b> and make the calls yourself for now.",score:0,tag:"Power-over",cls:"bad",
+    fb:"Centralising decisions while trust is forming tells the team their judgement is not valued, the opposite of empowerment.",
+    cite:"Cziraki et al. (2020): involving staff in decisions is the weakest-scored, high-impact behaviour."}
+  ]},
+ {kicker:"6 of 10 &middot; A nurse is fading",
+  scene:"One of your strongest nurses shows signs of <b>emotional exhaustion</b>: short replies, camera off, picking up every extra shift.",
+  q:"How do you respond?",
+  options:[
+   {label:"<b>Check in privately</b>, adjust her load, and give her more say over her schedule and assignments.",score:2,tag:"Strengths-based",cls:"good",
+    fb:"Autonomy and a sense of meaning protect against exhaustion. Psychological empowerment has the strongest link to lower burnout in nurses.",
+    cite:"Şenol Çelik et al. (2024): empowerment and exhaustion, r=-0.41."},
+   {label:"<b>Suggest a wellness day</b> and revisit later.",score:1,tag:"Partial",cls:"warn",
+    fb:"Kind, but a day off does not change the conditions draining her. The work environment is the lever.",
+    cite:"Amor et al. (2021): job resources drive engagement."},
+   {label:"<b>Remind her</b> of the unit's expectations and coverage needs.",score:0,tag:"Power-over",cls:"bad",
+    fb:"Leading with expectations when someone is depleted accelerates burnout and signals output matters more than the person.",
+    cite:"Şenol Çelik et al. (2024)."}
+  ]},
+ {kicker:"7 of 10 &middot; An overlooked voice",
+  scene:"A quieter member, often the only one from her background on the unit, keeps raising good ideas that get <b>passed over</b>. You notice the pattern.",
+  q:"What do you do?",
+  options:[
+   {label:"<b>Address the pattern</b>: set norms for turn-taking and credit, and make space for her contributions.",score:2,tag:"Strengths-based",cls:"good",
+    fb:"Fixing the structure, not the person, is the equity move. Inclusive norms let every member's strengths count.",
+    cite:"Livingston (2020): change the system, not just individuals."},
+   {label:"<b>Privately encourage her</b> to speak up more forcefully.",score:1,tag:"Partial",cls:"warn",
+    fb:"This puts the work on her rather than on the conditions that keep silencing her. Familiar, and not enough.",
+    cite:"Livingston (2020)."},
+   {label:"<b>Stay out of it</b>; team dynamics will sort themselves.",score:0,tag:"Power-over",cls:"bad",
+    fb:"Ignoring a pattern of exclusion lets it harden. Strengths-based leaders shape culture rather than leave it to chance.",
+    cite:"Livingston (2020); O'Donovan &amp; McAuliffe (2020)."}
+  ]},
+ {kicker:"8 of 10 &middot; The new policy",
+  scene:"Admin hands down a new <b>visitation policy</b> that will frustrate families. You have to bring it to the unit.",
+  q:"How do you roll it out?",
+  options:[
+   {label:"<b>Bring the team in</b>: explain the why, then let them shape how it is applied at the bedside.",score:2,tag:"Strengths-based",cls:"good",
+    fb:"Giving people room to interpret and act is agency, the highest form of empowerment. They own the solution instead of resenting the rule.",
+    cite:"Gottlieb et al. (2021): self-determination and agency."},
+   {label:"<b>Explain the rationale</b> carefully, then implement it as written.",score:1,tag:"Partial",cls:"warn",
+    fb:"Transparency helps, but with no room to shape it, staff are informed, not empowered.",
+    cite:"Gottlieb et al. (2021)."},
+   {label:"<b>Just enforce it</b>; it is not up for debate.",score:0,tag:"Power-over",cls:"bad",
+    fb:"Pure enforcement wastes the team's judgement and breeds quiet compliance instead of commitment.",
+    cite:"Amor et al. (2021): autonomy drives engagement."}
+  ]},
+ {kicker:"9 of 10 &middot; Staying sharp",
+  scene:"The team is functioning well. Now you want to <b>keep it high-performing</b> and ready for change.",
+  q:"What do you invest in?",
+  options:[
+   {label:"<b>Build a learning culture</b>: reward speaking up, give feedback, model curiosity.",score:2,tag:"Strengths-based",cls:"good",
+    fb:"High-performing teams keep learning. This sustains engagement and, through stronger environments, drives patient experience.",
+    cite:"Chamorro-Premuzic &amp; Bersin (2020); Amor et al. (2021); McCaughey et al. (2020)."},
+   {label:"<b>Reward your top performers</b> publicly.",score:1,tag:"Partial",cls:"warn",
+    fb:"Recognition matters, but spotlighting individuals can quietly undercut the collaboration that produced the results.",
+    cite:"SBNH-L: uniqueness sits inside collaborative partnership."},
+   {label:"<b>Standardise what works</b> and discourage deviation.",score:0,tag:"Power-over",cls:"bad",
+    fb:"This ossifies the team and shuts down the very voice you built. A rigid team cannot adapt when conditions change.",
+    cite:"Chamorro-Premuzic &amp; Bersin (2020): learning cultures reward challenge."}
+  ]},
+ {kicker:"10 of 10 &middot; The surge",
+  scene:"A surge night hits: <b>three admissions at once, two staff out sick</b>. The team looks to you.",
+  q:"How do you lead through it?",
+  options:[
+   {label:"<b>Trust the team</b>: distribute leadership and lean on each person's strengths to triage and cover.",score:2,tag:"Strengths-based",cls:"good",
+    fb:"A team you have invested in can adapt under pressure. Distributed leadership and trust are what high-performing teams run on.",
+    cite:"MacPhee et al. (2020): high-performing teams adapt; SBNH-L."},
+   {label:"<b>Take tight control</b> and direct every move to get through the night.",score:1,tag:"Partial",cls:"warn",
+    fb:"Sometimes necessary in a true emergency, but defaulting to command signals you do not yet trust the team you built.",
+    cite:"MacPhee et al. (2020)."},
+   {label:"<b>Override their input</b> and run it your way.",score:0,tag:"Power-over",cls:"bad",
+    fb:"Overriding the team in a crisis burns the trust and voice you spent months building, and you lose their best thinking when you need it most.",
+    cite:"O'Donovan &amp; McAuliffe (2020); McCaughey et al. (2020)."}
+  ]}
+];
+
+function endingFor(total){
+ if(total>=17) return {badge:"High-Performing Team",col:"#2BAE9E",meter:"★★★",
+   text:"Trust is high, every voice is an asset, burnout is low, and the team adapts under pressure. You did not empower this team. You created the conditions for them to empower themselves."};
+ if(total>=13) return {badge:"Strong, Progressing Team",col:"#2BAE9E",meter:"★★☆",
+   text:"Collaborative and improving, with real trust forming. A few directive calls kept it from its peak, but this team is in good shape."};
+ if(total>=9) return {badge:"Functioning but Fragile",col:"#E89A2E",meter:"★★☆",
+   text:"The work gets done, but trust is uneven and voice is inconsistent. Keep creating conditions for shared decisions and the team will steady."};
+ if(total>=5) return {badge:"Stalled Team",col:"#E89A2E",meter:"★☆☆",
+   text:"Task-focused and cautious. People stayed in their lanes and the quiet nurse stayed quiet. Structure without voice does not build a team."};
+ return {badge:"Breaking Team",col:"#E97A66",meter:"☆☆☆",
+   text:"Silence, low trust, and rising turnover, with a real patient-safety risk. The team did not break because of bad people. It broke because no one created the conditions to perform."};
+}
+
+function render(i){
+ if(i>=decisions.length){ return showEnding(); }
+ const d = decisions[i];
+ let h = '<div class="kicker">'+d.kicker+'</div>';
+ h += '<div class="progress">';
+ for(let k=0;k<TOTAL;k++){ h += '<div class="pip '+(k<=i?'on':'')+'"></div>'; }
+ h += '</div>';
+ h += '<div class="scene">'+d.scene+'</div><h2>'+d.q+'</h2>';
+ d.options.forEach(function(o,idx){ h += '<button class="opt" data-i="'+i+'" data-x="'+idx+'">'+o.label+'</button>'; });
+ app.innerHTML = h;
+ app.querySelectorAll('.opt').forEach(function(btn){
+   btn.onclick = function(){ choose(+btn.dataset.i, +btn.dataset.x); };
+ });
+ window.scrollTo(0,0);
+}
+
+function choose(i, idx){
+ const o = decisions[i].options[idx];
+ answers[i] = o.score;
+ let h = '<div class="kicker">'+decisions[i].kicker+'</div>';
+ h += '<div class="feedback '+o.cls+'"><span class="tag">'+o.tag+'</span>'+o.fb+'<div class="cite">'+o.cite+'</div></div>';
+ const next = i+1;
+ h += '<button class="btn" id="nextbtn">'+(next<decisions.length ? 'Next decision &rarr;' : 'See your team outcome &rarr;')+'</button>';
+ app.innerHTML = h;
+ document.getElementById('nextbtn').onclick = function(){ render(next); };
+ window.scrollTo(0,0);
+}
+
+function showEnding(){
+ const total = answers.reduce(function(a,b){ return a+b; }, 0);
+ const e = endingFor(total);
+ const dots = answers.map(function(s){
+   const c = s===2 ? '#2BAE9E' : s===1 ? '#E89A2E' : '#E97A66';
+   const t = s===2 ? 'S' : s===1 ? '~' : 'P';
+   return '<div class="dot" style="background:'+c+'">'+t+'</div>';
+ }).join('');
+ let h = '<div class="ending"><div class="kicker">Your team outcome</div>';
+ h += '<div class="meter" style="color:'+e.col+'">'+e.meter+'</div>';
+ h += '<div class="badge" style="color:'+e.col+'">'+e.badge+'</div>';
+ h += '<div class="pathrow">'+dots+'</div><p>'+e.text+'</p>';
+ h += '<p class="sub">Your path scored <b>'+total+' of 20</b> on strengths-based leadership. Different choices lead to different teams. That is the whole point.</p>';
+ h += '<button class="btn" id="again">&#8635; Play again</button></div>';
+ app.innerHTML = h;
+ document.getElementById('again').onclick = intro;
+ window.scrollTo(0,0);
+}
+
+function intro(){
+ answers = [];
+ app.innerHTML =
+  '<div class="kicker">Leading Teams &middot; Team Leadership</div>'+
+  '<h1>Lead the Team</h1><p class="sub">A strengths-based choose-your-path</p>'+
+  '<div class="scene" style="margin-top:18px">You are <b>Jordan</b>, the new nurse leader on a unit where two teams just merged into one acute medical-surgical floor. Experienced RNs, a new nurse practitioner, rotating physicians, and allied health. All strong, none yet a team.<br><br>Ten decisions take you from day one to a crisis night. Each one shapes whether this team <b>breaks</b> or <b>performs</b>. There is no single right click. Your choices add up to a different team.</div>'+
+  '<button class="btn" id="startbtn">Start &rarr;</button>';
+ document.getElementById('startbtn').onclick = function(){ render(0); };
+ window.scrollTo(0,0);
+}
+intro();
+</script>
+</body>
+</html>
